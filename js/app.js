@@ -1563,7 +1563,7 @@
 
   // ---------- My setups: named share codes kept in this browser ----------
   function readSaved() {
-    try { const v = JSON.parse(localStorage.getItem('bts.saved') || '[]'); return Array.isArray(v) ? v.filter(s => s && s.name && s.code) : []; }
+    try { const v = JSON.parse(localStorage.getItem('bts.saved') || '[]'); return Array.isArray(v) ? v.filter(s => s && typeof s.name === 'string' && s.name && typeof s.code === 'string' && s.code) : []; }
     catch (e) { return null; }   // null = storage unavailable
   }
   function writeSaved(list) {
