@@ -15,7 +15,7 @@
 <p id="summary">running…</p>
 <table id="results"><tr><th>#</th><th>Check</th><th>Expected</th><th>Got</th><th>Result</th></tr></table>
 <iframe id="f"></iframe>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" integrity="sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx" crossorigin="anonymous"></script>
 <script>
 const table = document.getElementById('results');
 let pass = 0, fail = 0, n = 0;
@@ -498,6 +498,19 @@ function set(d, id, value, ev = 'input') { const e = d.getElementById(id); e.val
     row('Loading the file brings the load back and opens it', 'Test 168 handload · 2700, 1 load', `${sel2(d, 'caliber')} · ${$('velocity').value}, ${/1 load/.test($('toast').textContent) ? '1 load' : $('toast').textContent}`,
         sel2(d, 'caliber') === 'Test 168 handload' && $('velocity').value === '2700' && /1 load/.test($('toast').textContent));
     w.localStorage.removeItem('bts.loads');
+  }
+
+  // Damaged My setups data (names that aren't text) is skipped; the page still starts.
+  await load('');
+  if (storageOk) {
+    let w = frame.contentWindow;
+    w.localStorage.setItem('bts.saved', JSON.stringify([{ name: 5, code: '21000b000100' }, { name: 6, code: 7 }, { name: 'Good one', code: '21000b000100' }]));
+    await load('');
+    const d = frame.contentDocument;
+    const names = [...d.getElementById('saved-list').options].map(o => o.textContent).join(', ');
+    const started = !!frame.contentWindow.BTS_APP;   // set on the page code's last line
+    row('Damaged saved setups are skipped and the page still starts', 'Good one; started', `${names}; ${started ? 'started' : 'stopped part way'}`, names === 'Good one' && started);
+    frame.contentWindow.localStorage.removeItem('bts.saved');
   }
 
   // Reset: change settings, keep a saved setup and a load, then reset to the plain page.
