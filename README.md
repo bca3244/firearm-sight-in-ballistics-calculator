@@ -57,7 +57,7 @@ The gear, top right:
 ## Links, offline and install
 
 - Every Setup setting is kept in a short code after the `#`, so a link opens the exact same setup, and each printed sheet carries a QR code of that link. The plain address (no `#`) shows the defaults and stays clean until you change something. Older links keep working.
-- Settings, saved setups and your loads stay in this browser only; nothing is sent anywhere.
+- Settings, saved setups and your loads stay in this browser only; nothing is sent anywhere. The page's content security policy lets it load scripts and other files only from its own site.
 - Works offline after the first visit. When a new version is ready, a bar offers Reload.
 - Install it as an app: the Install app button in Chrome, Edge and Android; Share, then Add to Home Screen on iPhone and iPad.
 
@@ -67,7 +67,7 @@ A G1 point-mass model in the Army Standard Metro atmosphere (59 °F, 29.53 inHg,
 
 ## Files
 
-- `index.html`, `css/`, `js/`: the site. No build step or server code; open `index.html` directly or host the folder as-is.
+- `index.html`, `css/`, `js/`: the site. No build step or server code; open `index.html` directly or host the folder as-is. A Content-Security-Policy meta tag in `index.html` allows scripts only from the site's own files (no inline scripts or event handlers, no CDNs), so new code goes in `js/`.
 - `sw.js`, `manifest.webmanifest`, `icons/`: offline copy and app install. The service worker answers from its copy and checks for a new version in the background on each visit; it switches only once every file has downloaded, then offers a Reload.
 - `js/vendor/qrcode.js`: [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 by Kazuhiko Arase (MIT license).
 - `tests/test.html`: engine checks. `tests/share.html`: shareable-link checks. `tests/ui.html`: caliber search, saved setups, click calculator, trajectory table, Field mode and Compare. Serve the folder (for example `python3 -m http.server 8765`) and open any of them in a browser; the summary at the top shows the result. `node tests/run.js` runs all three in headless Chromium (Playwright; add `--offline` without network, where 6 QR checks are skipped), and GitHub Actions runs it on every pull request and push to `main`. Pull requests to `main` need the `browser-tests` check to pass.

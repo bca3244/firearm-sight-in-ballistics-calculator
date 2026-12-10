@@ -19,6 +19,7 @@ A static, offline-capable web app (formerly "Boresight Target Generator"; repo `
 
 - **State and storage:** per-viewer preferences go in localStorage under `bts.*`, via `loadPref` and `savePref`, wrapped in try/catch. Reset all settings clears every `bts.*` key except `bts.saved` and `bts.loads`. New preferences must survive storage being blocked.
 - **Share links:** `#2…` is the Setup share code (see `SHARE_RE` and `shareCode()`/`applyShareCode()`). Keep it backward compatible; old `#1…` links still load. `#compare=` is base64url JSON for a comparison.
+- **Content security policy:** `index.html` has a CSP meta tag: scripts from the site only (no inline `<script>`, `on…=` attributes or CDNs), inline styles allowed, images from the site, `data:` and `blob:`. New code goes in `js/`; widen the policy only on purpose.
 - **Paths:** everything is relative (`./`, `sw.js`, `manifest.webmanifest`), so the site works at any path. The one absolute URL is `PUBLIC_URL` in `app.js`, used for QR codes on sheets printed from a file opened on disk and in the setups file. Update it if the repo is renamed again.
 - **Units:** internal values are yards, inches, fps, grains and ft-lb. Convert only for display (`metric()`, `toDispDist`/`fromDispDist`, `trajectoryUnits()`).
 - **Visibility:** elements hidden with the `hidden` attribute must not be shown by CSS. A test checks this. If a rule sets `display`, add a matching `[hidden] { display: none; }`.
